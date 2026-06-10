@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Marks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Student Marks</h1>
+    <div class="actions">
+      <button id="exportBtn">Download Excel</button>
+      <button id="addBtn" class="add">+</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="table-wrapper">
+      <div class="card">
+      <table id="studentsTable">
+        <thead>
+          <tr>
+            <th>Sr</th>
+            <th>Name</th>
+            <th>Tamil</th>
+            <th>English</th>
+            <th>Physics</th>
+            <th>Chemistry</th>
+            <th>Biology</th>
+            <th>Maths</th>
+            <th>Total</th>
+            <th>Rank</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentsBody"></tbody>
+        <tfoot id="statsFoot"></tfoot>
+      </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modalTitle">Add Student</h2>
+      <form id="studentForm">
+        <label>Name <input name="name" required /></label>
+        <div class="marks-grid">
+          <label>Tamil <input name="Tamil" type="number" min="0" max="100" value="0"/></label>
+          <label>English <input name="English" type="number" min="0" max="100" value="0"/></label>
+          <label>Physics <input name="Physics" type="number" min="0" max="100" value="0"/></label>
+          <label>Chemistry <input name="Chemistry" type="number" min="0" max="100" value="0"/></label>
+          <label>Biology <input name="Biology" type="number" min="0" max="100" value="0"/></label>
+          <label>Maths <input name="Maths" type="number" min="0" max="100" value="0"/></label>
+        </div>
+        <div class="modal-actions">
+          <button type="submit">Save</button>
+          <button type="button" id="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

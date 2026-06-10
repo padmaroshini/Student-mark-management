@@ -1,0 +1,91 @@
+:root{
+  --accent:#2b7cff;
+  --accent-2:#1e63d6;
+  --bg:#f3f6fb;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --success:#16a34a;
+  --danger:#ef4444;
+}
+
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;background:var(--bg);margin:0;color:#0f172a;-webkit-font-smoothing:antialiased}
+
+header{
+  display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:linear-gradient(90deg,#2146b8 0%, #2b7cff 100%);color:#fff;position:sticky;top:0;z-index:1100}
+header h1{margin:0;font-size:20px;display:flex;align-items:center;gap:10px}
+header h1::before{content:'';width:34px;height:34px;background:rgba(255,255,255,.14);border-radius:8px;display:inline-block}
+header .subtitle{display:block;font-size:12px;opacity:0.9;margin-top:4px}
+
+.actions{display:flex;gap:12px;align-items:center}
+button{background:transparent;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+button.add{background:#fff;color:var(--accent-2);padding:10px 14px;border-radius:10px;box-shadow:0 6px 18px rgba(43,124,255,0.18)}
+button#exportBtn{background:linear-gradient(90deg,#10b981,#059669);color:#fff;padding:8px 12px}
+
+.table-wrapper{padding:14px;overflow:auto;-webkit-overflow-scrolling:touch}
+/* card around table for neat look */
+.table-wrapper .card{background:var(--card);border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06);overflow:auto;position:relative}
+table{width:100%;border-collapse:collapse;min-width:760px;background:transparent}
+th,td{padding:10px 12px;text-align:left;border:1px solid #e6eef8}
+thead th{background:linear-gradient(180deg,#ffffff,#f3f6ff);position:sticky;top:0;z-index:1050;font-size:13px;color:var(--muted);backdrop-filter:blur(2px)}
+tbody tr{background:#fff}
+tbody tr:nth-child(even) td{background:#fbfdff}
+.tbody tr:nth-child(even) td{background:#fbfdff}
+tr:hover td{background:#f8fbff}
+.small-btn{background:transparent;color:var(--accent-2);border:1px solid rgba(43,124,255,0.12);padding:6px 8px;border-radius:8px}
+
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);backdrop-filter:blur(4px)}
+.modal.hidden{display:none}
+.modal-content{background:var(--card);padding:18px;border-radius:14px;min-width:300px;width:95%;max-width:560px;box-shadow:0 12px 40px rgba(2,6,23,0.12)}
+.modal-content h2{margin:0 0 8px 0}
+label{display:block;font-size:14px;color:#0f172a}
+input[type="text"],input[type="number"]{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8;margin-top:6px}
+.marks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.marks-grid label{font-size:13px;color:var(--muted)}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+
+@media (max-width:900px){
+  .marks-grid{grid-template-columns:repeat(2,1fr)}
+  table{min-width:760px}
+}
+@media (max-width:520px){
+  header{flex-direction:column;align-items:flex-start;gap:12px}
+  .actions{width:100%;justify-content:space-between}
+  .marks-grid{grid-template-columns:1fr}
+}
+
+.stats-row{display:flex;gap:12px;margin:12px 0}
+.stat-card{flex:1;background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+.stat-card h3{margin:0;font-size:13px;color:var(--muted)}
+.stat-card p{margin:6px 0 0 0;font-size:18px;font-weight:700}
+
+.stats-label{font-weight:600;background:#f3f6ff}
+
+/* summary row colors */
+.stats-high td{background:linear-gradient(90deg,#d1fae5,#bbf7d0);color:#065f46;font-weight:700}
+.stats-low td{background:linear-gradient(90deg,#fee2e2,#fecaca);color:#991b1b;font-weight:700}
+.stats-avg td{background:linear-gradient(90deg,#fffbeb,#fef3c7);color:#92400e;font-weight:700}
+
+/* make sure header buttons stay visible and not scroll with table */
+header .actions{position:relative;z-index:1110}
+
+/* limit table card height on small screens so it scrolls inside viewport */
+.table-wrapper .card{max-height:calc(100vh - var(--header-offset) - 120px);overflow:auto}
+/* sticky first column (Sr) and actions column */
+table thead th:first-child, table tbody td:first-child{position:sticky;left:0;background:linear-gradient(180deg,#fff,#fbfdff);z-index:1060;border-right:1px solid #e6eef8}
+table thead th:last-child, table tbody td:last-child{position:sticky;right:0;background:linear-gradient(180deg,#fff,#fbfdff);z-index:1060;border-left:1px solid #e6eef8}
+
+/* compact appearance like screenshot */
+table thead th{font-weight:700;padding:10px}
+tbody td{padding:10px 12px}
+
+/* pill action buttons */
+.small-btn{border-radius:16px;padding:6px 10px}
+.small-btn + .small-btn{margin-left:6px}
+
+/* ensure Add & Export are always visible on small screens */
+header .actions{gap:10px}
+@media (max-width:520px){
+  header .actions{position:fixed;right:12px;top:12px;z-index:1200;display:flex}
+  header{padding-bottom:40px}
+}
